@@ -20,6 +20,10 @@ public final class Keybinds {
             "key.arcanum.open_grimoire", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, CATEGORY);
 
+    public static final KeyMapping OPEN_TREE = new KeyMapping(
+            "key.arcanum.open_tree", KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, CATEGORY);
+
     private Keybinds() {
     }
 }

@@ -45,9 +45,19 @@ public final class ManaHudOverlay {
 
         Spell spell = Spell.byIndex(ClientMana.selected);
         boolean flash = ClientMana.flashTicks > 0;
-        boolean low = ClientMana.mana < spell.manaCost;
+        int masteryRank = ClientUpgrades.rank(com.arcanum.upgrade.UpgradeNode.MASTERY);
+        int effectiveCost = (int) Math.max(1L, Math.round(spell.manaCost * (1.0D - 0.08D * masteryRank)));
+        boolean low = ClientMana.mana < effectiveCost;
         boolean full = ClientMana.mana >= ClientMana.maxMana;
         float ratio = Mth.clamp(displayMana / (float) Math.max(1, ClientMana.maxMana), 0.0F, 1.0F);
+
+        // Upgrade tree Visual rank III "Aura & HUD": a soft pulsing halo behind the bar.
+        boolean halo = ClientUpgrades.visualRank() >= 3;
+        if (halo) {
+            int glow = (int) (46 + 40 * (0.5 + 0.5 * Math.sin(time / 300.0D)));
+            graphics.fill(x - 6, y - 6, x + BAR_WIDTH + 6, y + BAR_HEIGHT + 6, (glow << 24) | 0xC9A2FF);
+            graphics.fill(x - 4, y - 4, x + BAR_WIDTH + 4, y + BAR_HEIGHT + 4, ((glow + 30) << 24) | 0xE6D4FF);
+        }
 
         // Soft drop shadow and rounded dark track.
         int cut = 0xCC0C0720;
@@ -120,7 +130,7 @@ public final class ManaHudOverlay {
 
         // Current mana value, right of the bar.
         String manaText = String.valueOf(ClientMana.mana);
-        int textColor = flash ? 0xFFFFFFFF : (low ? 0xFFFFB0A0 : 0xFFD9C8FF);
+        int textColor = flash ? 0xFFFFFFFF : (low ? 0xFFFFB0A0 : (halo ? 0xFFFFF0C8 : 0xFFD9C8FF));
         graphics.drawString(mc.font, manaText, x + BAR_WIDTH + 5, y - 2, textColor, true);
     }
 }

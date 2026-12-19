@@ -95,7 +95,42 @@ public final class ArcanumCommand {
                                             ctx.getSource().sendSuccess(() -> Component.translatable("command.arcanum.mana.max", amount), false);
                                             return 1;
                                         }))))
+                .then(Commands.literal("skills")
+                        .executes(ctx -> showSkills(ctx.getSource()))
+                        .then(Commands.literal("points")
+                                .requires(source -> source.hasPermission(2))
+                                .then(Commands.argument("amount", IntegerArgumentType.integer(0, 100000))
+                                        .executes(ctx -> {
+                                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                            int amount = IntegerArgumentType.getInteger(ctx, "amount");
+                                            com.arcanum.upgrade.UpgradeStore.setPoints(player, amount);
+                                            ctx.getSource().sendSuccess(() -> Component.translatable("command.arcanum.skills.points", amount), false);
+                                            return 1;
+                                        })))
+                        .then(Commands.literal("reset")
+                                .requires(source -> source.hasPermission(2))
+                                .executes(ctx -> {
+                                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                    com.arcanum.upgrade.UpgradeStore.reset(player);
+                                    ctx.getSource().sendSuccess(() -> Component.translatable("command.arcanum.skills.reset"), true);
+                                    return 1;
+                                })))
         );
+    }
+
+    private static int showSkills(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        int points = com.arcanum.upgrade.UpgradeStore.getPoints(player);
+        int xp = com.arcanum.upgrade.UpgradeStore.getMasteryXp(player);
+        int total = com.arcanum.upgrade.UpgradeStore.getMasteryTotal(player);
+        source.sendSuccess(() -> Component.translatable("command.arcanum.skills.info", points, xp, total), false);
+        source.sendSuccess(() -> Component.translatable("command.arcanum.skills.ranks",
+                com.arcanum.upgrade.UpgradeStore.rank(player, com.arcanum.upgrade.UpgradeNode.MANA),
+                com.arcanum.upgrade.UpgradeStore.rank(player, com.arcanum.upgrade.UpgradeNode.REGEN),
+                com.arcanum.upgrade.UpgradeStore.rank(player, com.arcanum.upgrade.UpgradeNode.POWER),
+                com.arcanum.upgrade.UpgradeStore.rank(player, com.arcanum.upgrade.UpgradeNode.MASTERY),
+                com.arcanum.upgrade.UpgradeStore.rank(player, com.arcanum.upgrade.UpgradeNode.VISUAL)), false);
+        return 1;
     }
 
     private static int travelWorld(CommandSourceStack source, WorldTravel.TrialWorld world)

@@ -7,6 +7,8 @@ import com.arcanum.item.WandItem;
 import com.arcanum.mana.ManaStore;
 import com.arcanum.registry.ModEffects;
 import com.arcanum.registry.ModParticles;
+import com.arcanum.upgrade.UpgradeNode;
+import com.arcanum.upgrade.UpgradeStore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -65,7 +67,8 @@ public final class SpellCaster {
             }
         }
 
-        int cost = (int) Math.round(spell.manaCost * costMultiplier);
+        // Upgrade tree "Mastery" branch: every rank makes spells 8% cheaper and faster to recharge.
+        int cost = (int) Math.max(1L, Math.round(spell.manaCost * costMultiplier * (1.0D - UpgradeStore.costReduction(player))));
         if (ManaStore.getMana(player) < cost) {
             player.displayClientMessage(Component.translatable("message.arcanum.no_mana"), true);
             player.playNotifySound(SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 0.6F, 0.5F);
@@ -73,18 +76,63 @@ public final class SpellCaster {
         }
 
         ServerLevel level = player.serverLevel();
-        float power = (float) (Config.SPELL_POWER.get().doubleValue()) + bonusPower;
+        // Upgrade tree "Power" branch: +8% / +16% / +28% spell power on top of the wand bonus.
+        float power = (float) ((Config.SPELL_POWER.get().doubleValue() + bonusPower) * (1.0D + UpgradeStore.powerBonus(player)));
         boolean success = execute(player, level, spell, power);
         if (!success) {
             return false;
         }
 
         ManaStore.setMana(player, ManaStore.getMana(player) - cost);
-        ManaStore.setCooldown(player, (int) Math.round(spell.cooldown * cooldownMultiplier));
+        double cooldownFactor = cooldownMultiplier * (1.0D - UpgradeStore.cooldownReduction(player));
+        ManaStore.setCooldown(player, (int) Math.max(1L, Math.round(spell.cooldown * cooldownFactor)));
         ManaStore.markSpellCast(player, index);
         TutorialHandler.onSpellCast(player, index);
+        spawnVisualFlourish(player, level, spell);
+        UpgradeStore.addMasteryXp(player, UpgradeStore.XP_PER_CAST);
         ManaStore.sync(player);
         return true;
+    }
+
+    /** Extra sparkle granted by the Visual branch of the upgrade tree (purely cosmetic). */
+    private static void spawnVisualFlourish(ServerPlayer player, ServerLevel level, Spell spell) {
+        int visual = UpgradeStore.rank(player, UpgradeNode.VISUAL);
+        if (visual <= 0) {
+            return;
+        }
+        Vec3 at = player.position();
+        // Rank I "Bright Enchantments": a bright halo of spell sparks around the caster.
+        level.sendParticles(spell.particle.get(), player.getX(), player.getY() + 1.0D, player.getZ(), 24, 0.7D, 0.9D, 0.7D, 0.06D);
+        if (visual >= 2) {
+            // Rank II "Trail": a lingering ring of sparks and end rods around the feet.
+            for (int i = 0; i < 28; i++) {
+                double angle = Math.PI * 2.0D * i / 28.0D;
+                double x = at.x + Math.cos(angle) * 1.6D;
+                double z = at.z + Math.sin(angle) * 1.6D;
+                level.sendParticles(spell.particle.get(), x, at.y + 0.25D, z, 1, 0.0D, 0.02D, 0.0D, 0.0D);
+                if (i % 4 == 0) {
+                    level.sendParticles(ParticleTypes.END_ROD, x, at.y + 0.35D, z, 1, 0.0D, 0.04D, 0.0D, 0.0D);
+                }
+            }
+        }
+        if (visual >= 3) {
+            // Rank III "Aura": a rising helix of spell sparks.
+            for (int i = 0; i < 36; i++) {
+                double t = i / 36.0D;
+                double angle = t * Math.PI * 4.0D;
+                level.sendParticles(spell.particle.get(), at.x + Math.cos(angle) * 0.75D, at.y + t * 2.4D,
+                        at.z + Math.sin(angle) * 0.75D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            }
+        }
+    }
+
+    /** Horizontal-ish unit vector perpendicular to {@code dir}, used for the beam trail spirals. */
+    private static Vec3 perpendicular(Vec3 dir) {
+        Vec3 side = dir.cross(new Vec3(0.0D, 1.0D, 0.0D));
+        if (side.lengthSqr() < 1.0E-4D) {
+            return new Vec3(1.0D, 0.0D, 0.0D);
+        }
+        return side.normalize();
     }
 
     private static boolean execute(ServerPlayer player, ServerLevel level, Spell spell, float power) {
@@ -241,11 +289,22 @@ public final class SpellCaster {
         double length = delta.length();
         if (length > 0.5D) {
             Vec3 step = delta.scale(1.0D / length);
+            // "Trail" upgrade (Visual rank II): a second, waving stream of sparks hugging the beam.
+            boolean trail = UpgradeStore.rank(player, UpgradeNode.VISUAL) >= 2;
+            Vec3 side = perpendicular(step);
             for (double d = 0.4D; d < length; d += 0.2D) {
                 Vec3 point = eye.add(step.scale(d));
                 level.sendParticles(ModParticles.TEMPEST_SPARK.get(), point.x, point.y, point.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
                 if (((int) (d * 5.0D)) % 4 == 0) {
                     level.sendParticles(ParticleTypes.ELECTRIC_SPARK, point.x, point.y, point.z, 1, 0.12D, 0.12D, 0.12D, 0.02D);
+                }
+                if (trail) {
+                    Vec3 wave = side.scale(Math.sin(d * 1.5D) * 0.2D);
+                    level.sendParticles(ModParticles.TEMPEST_SPARK.get(), point.x + wave.x,
+                            point.y + Math.cos(d * 1.7D) * 0.12D, point.z + wave.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                    if (((int) (d * 5.0D)) % 3 == 0) {
+                        level.sendParticles(ParticleTypes.END_ROD, point.x + wave.x, point.y, point.z + wave.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                    }
                 }
             }
         }
@@ -281,11 +340,22 @@ public final class SpellCaster {
         double length = delta.length();
         if (length > 0.5D) {
             Vec3 step = delta.scale(1.0D / length);
+            // "Trail" upgrade (Visual rank II): a waving ribbon of light around the beam.
+            boolean trail = UpgradeStore.rank(player, UpgradeNode.VISUAL) >= 2;
+            Vec3 side = perpendicular(step);
             for (double d = 0.4D; d < length; d += 0.2D) {
                 Vec3 point = eye.add(step.scale(d));
                 level.sendParticles(ModParticles.LUMEN_SPARK.get(), point.x, point.y, point.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
                 if (((int) (d * 5.0D)) % 5 == 0) {
                     level.sendParticles(ParticleTypes.END_ROD, point.x, point.y, point.z, 1, 0.05D, 0.05D, 0.05D, 0.0D);
+                }
+                if (trail) {
+                    Vec3 wave = side.scale(Math.sin(d * 1.4D) * 0.22D);
+                    level.sendParticles(ModParticles.LUMEN_SPARK.get(), point.x + wave.x,
+                            point.y + Math.cos(d * 1.6D) * 0.12D, point.z + wave.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                    if (((int) (d * 5.0D)) % 3 == 0) {
+                        level.sendParticles(ParticleTypes.END_ROD, point.x + wave.x, point.y, point.z + wave.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                    }
                 }
             }
         }

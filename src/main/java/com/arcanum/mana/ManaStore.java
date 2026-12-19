@@ -22,6 +22,7 @@ public final class ManaStore {
     private static final String TUTORIAL = "TutorialStage";
     private static final String CAST_MASK = "SpellCastMask";
     private static final String FLAG_PREFIX = "Flag_";
+    private static final String REGEN_FRAC = "ManaRegenFrac";
 
     private ManaStore() {
     }
@@ -41,13 +42,25 @@ public final class ManaStore {
             tag.putInt(MAX_MANA, configured);
             tag.putInt(MANA, configured);
         }
-        return Math.max(1, tag.getInt(MAX_MANA));
+        // The upgrade-tree "mana vessel" bonus is added on top of the base maximum, so
+        // /arcanum mana max and the config keep working as the base value.
+        return Math.max(1, tag.getInt(MAX_MANA) + com.arcanum.upgrade.UpgradeStore.bonusMaxMana(player));
     }
 
+    /** Sets the base maximum mana (without the upgrade-tree bonus). */
     public static void setMaxMana(Player player, int value) {
         int clamped = Math.max(1, Math.min(value, 100000));
         root(player).putInt(MAX_MANA, clamped);
         setMana(player, getMana(player));
+    }
+
+    /** Fractional mana regeneration carry-over so that +0.5/s bonuses are not lost to rounding. */
+    public static double getRegenFraction(Player player) {
+        return root(player).getDouble(REGEN_FRAC);
+    }
+
+    public static void setRegenFraction(Player player, double value) {
+        root(player).putDouble(REGEN_FRAC, Math.max(0.0D, Math.min(0.999999D, value)));
     }
 
     public static int getMana(Player player) {

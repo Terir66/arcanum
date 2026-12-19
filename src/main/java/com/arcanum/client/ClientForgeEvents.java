@@ -41,6 +41,7 @@ public final class ClientForgeEvents {
         }
         if (mc.level != null && mc.player != null && mc.screen == null) {
             spawnRain(mc);
+            spawnAura(mc);
         }
         if (mc.player == null || mc.screen != null) {
             // Drain queued clicks so keys do not fire after a screen closes.
@@ -49,6 +50,8 @@ public final class ClientForgeEvents {
             while (Keybinds.PREV_SPELL.consumeClick()) {
             }
             while (Keybinds.OPEN_GRIMOIRE.consumeClick()) {
+            }
+            while (Keybinds.OPEN_TREE.consumeClick()) {
             }
             return;
         }
@@ -60,6 +63,38 @@ public final class ClientForgeEvents {
         }
         while (Keybinds.OPEN_GRIMOIRE.consumeClick()) {
             ClientHooks.openGrimoire();
+        }
+        while (Keybinds.OPEN_TREE.consumeClick()) {
+            ClientHooks.openUpgradeTree();
+        }
+    }
+
+    /**
+     * Upgrade tree Visual rank III "Aura": two spell-coloured motes orbiting the caster. Purely
+     * client-side, so no packets or server particles are involved.
+     */
+    private static void spawnAura(Minecraft mc) {
+        if (ClientUpgrades.visualRank() < 3) {
+            return;
+        }
+        ClientLevel level = mc.level;
+        LocalPlayer player = mc.player;
+        if (level == null || player == null) {
+            return;
+        }
+        int color = com.arcanum.spell.Spell.byIndex(ClientMana.selected).color;
+        float red = ((color >> 16) & 0xFF) / 255.0F;
+        float green = ((color >> 8) & 0xFF) / 255.0F;
+        float blue = (color & 0xFF) / 255.0F;
+        net.minecraft.core.particles.DustParticleOptions dust =
+                new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(red, green, blue), 1.15F);
+        float base = player.tickCount * 0.14F;
+        for (int i = 0; i < 2; i++) {
+            float angle = base + i * (float) Math.PI;
+            double x = player.getX() + Math.cos(angle) * 0.85D;
+            double z = player.getZ() + Math.sin(angle) * 0.85D;
+            double y = player.getY() + 1.05D + Math.sin(angle * 1.7D) * 0.3D;
+            level.addParticle(dust, x, y, z, -Math.sin(angle) * 0.02D, 0.015D, Math.cos(angle) * 0.02D);
         }
     }
 

@@ -60,6 +60,7 @@ public final class ClientModEvents {
         event.register(Keybinds.CYCLE_SPELL);
         event.register(Keybinds.PREV_SPELL);
         event.register(Keybinds.OPEN_GRIMOIRE);
+        event.register(Keybinds.OPEN_TREE);
     }
 
     @SubscribeEvent

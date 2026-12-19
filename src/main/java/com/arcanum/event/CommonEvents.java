@@ -36,8 +36,11 @@ public final class CommonEvents {
             if (ManaWeather.isActive(player.serverLevel())) {
                 regen += Config.MANA_RAIN_REGEN_BONUS.get();
             }
+            regen += com.arcanum.upgrade.UpgradeStore.regenBonus(player);
             if (regen > 0.0D) {
-                int amount = (int) Math.round(regen);
+                double total = regen + ManaStore.getRegenFraction(player);
+                int amount = (int) Math.floor(total);
+                ManaStore.setRegenFraction(player, total - amount);
                 if (amount > 0) {
                     ManaStore.addMana(player, amount);
                 }
@@ -64,6 +67,7 @@ public final class CommonEvents {
             TutorialHandler.onLogin(player);
             ManaStore.sync(player);
             ManaWeather.syncTo(player);
+            com.arcanum.upgrade.UpgradeStore.sync(player);
         }
     }
 
@@ -72,6 +76,7 @@ public final class CommonEvents {
         if (event.getEntity() instanceof ServerPlayer player) {
             ManaStore.sync(player);
             ManaWeather.syncTo(player);
+            com.arcanum.upgrade.UpgradeStore.sync(player);
         }
     }
 
@@ -80,6 +85,7 @@ public final class CommonEvents {
         if (event.getEntity() instanceof ServerPlayer player) {
             ManaStore.sync(player);
             ManaWeather.syncTo(player);
+            com.arcanum.upgrade.UpgradeStore.sync(player);
         }
     }
 

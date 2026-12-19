@@ -66,11 +66,17 @@ public class GrimoireScreen extends Screen {
         next.active = page < PAGE_COUNT - 1;
 
         Button close = Button.builder(Component.translatable("gui.arcanum.grimoire.close"), b -> onClose())
-                .bounds(left + 58, buttonY, 96, 18).build();
+                .bounds(left + 58, buttonY, 64, 18).build();
+
+        Button tree = Button.builder(Component.translatable("gui.arcanum.grimoire.tree"), b -> {
+            Minecraft.getInstance().setScreen(new UpgradeScreen());
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.2F));
+        }).bounds(left + 128, buttonY, 82, 18).build();
 
         addRenderableWidget(previous);
         addRenderableWidget(next);
         addRenderableWidget(close);
+        addRenderableWidget(tree);
     }
 
     private void turnPage(int delta) {
@@ -161,7 +167,7 @@ public class GrimoireScreen extends Screen {
         // Page counter
         Component counter = Component.literal((page + 1) + " / " + PAGE_COUNT);
         graphics.drawString(font, counter,
-                left + PANEL_WIDTH / 2 + 38 - font.width(counter) / 2, top + PANEL_HEIGHT - 25,
+                left + PANEL_WIDTH / 2 + 46 - font.width(counter) / 2, top + PANEL_HEIGHT - 25,
                 0xFFC9A8FF, false);
 
         super.render(graphics, mouseX, mouseY, partialTick);

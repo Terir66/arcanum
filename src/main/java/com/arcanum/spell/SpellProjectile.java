@@ -51,6 +51,12 @@ public class SpellProjectile extends ThrowableProjectile implements ItemSupplier
             Spell spell = Spell.byIndex(spellId);
             ParticleOptions particle = spell.particle.get();
             server.sendParticles(particle, getX(), getY(), getZ(), 3, 0.08D, 0.08D, 0.08D, 0.01D);
+            if (getOwner() instanceof net.minecraft.world.entity.player.Player owner
+                    && com.arcanum.upgrade.UpgradeStore.rank(owner, com.arcanum.upgrade.UpgradeNode.VISUAL) >= 2) {
+                // "Trail" upgrade (Visual rank II): a longer, brighter ribbon behind the orb.
+                server.sendParticles(particle, getX(), getY(), getZ(), 6, 0.12D, 0.12D, 0.12D, 0.02D);
+                server.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, getX(), getY(), getZ(), 1, 0.02D, 0.02D, 0.02D, 0.0D);
+            }
             if (tickCount > 100) {
                 burst(server, spell);
                 discard();

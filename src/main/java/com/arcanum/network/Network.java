@@ -6,7 +6,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class Network {
-    private static final String PROTOCOL_VERSION = "1";
+    private static final String PROTOCOL_VERSION = "2";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(Arcanum.MOD_ID, "main"),
@@ -26,5 +26,11 @@ public final class Network {
                 ManaSyncPacket::encode, ManaSyncPacket::decode, ManaSyncPacket::handle);
         CHANNEL.registerMessage(nextId++, WeatherSyncPacket.class,
                 WeatherSyncPacket::encode, WeatherSyncPacket::decode, WeatherSyncPacket::handle);
+        CHANNEL.registerMessage(nextId++, UpgradeSyncPacket.class,
+                UpgradeSyncPacket::encode, UpgradeSyncPacket::decode, UpgradeSyncPacket::handle);
+        CHANNEL.registerMessage(nextId++, BuyUpgradePacket.class,
+                BuyUpgradePacket::encode, BuyUpgradePacket::decode, BuyUpgradePacket::handle);
+        CHANNEL.registerMessage(nextId++, ResetUpgradesPacket.class,
+                ResetUpgradesPacket::encode, ResetUpgradesPacket::decode, ResetUpgradesPacket::handle);
     }
 }

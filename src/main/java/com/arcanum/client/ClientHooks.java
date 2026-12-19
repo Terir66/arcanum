@@ -17,4 +17,10 @@ public final class ClientHooks {
         mc.setScreen(new GrimoireScreen());
         mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
     }
+
+    public static void openUpgradeTree() {
+        Minecraft mc = Minecraft.getInstance();
+        mc.setScreen(new UpgradeScreen());
+        mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.2F));
+    }
 }
