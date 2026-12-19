@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "arcanum:arcanic_crystal"
+    },
+    "title": {
+      "translate": "advancements.arcanum.root.title"
+    },
+    "description": {
+      "translate": "advancements.arcanum.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

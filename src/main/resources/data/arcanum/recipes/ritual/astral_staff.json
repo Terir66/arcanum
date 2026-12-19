@@ -1,0 +1,10 @@
+{
+  "type": "arcanum:ritual",
+  "input": {
+    "item": "arcanum:archmage_staff"
+  },
+  "crystals": 8,
+  "result": {
+    "item": "arcanum:astral_staff"
+  }
+}

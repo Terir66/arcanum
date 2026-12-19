@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "arcanum:arcanic_ore",
+    "arcanum:arcanic_crystal_block",
+    "arcanum:aether_ore",
+    "arcanum:rift_gateway",
+    "arcanum:scarlet_striped_block",
+    "arcanum:prism_dotted_block",
+    "arcanum:split_red_blue_block",
+    "arcanum:iron_magnet_block"
+  ]
+}

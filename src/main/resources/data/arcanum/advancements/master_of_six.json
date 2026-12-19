@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "arcanum:rune_light"
+    },
+    "title": {
+      "translate": "advancements.arcanum.master_of_six.title"
+    },
+    "description": {
+      "translate": "advancements.arcanum.master_of_six.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "arcanum:first_spell"
+}

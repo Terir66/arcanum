@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CSC",
+    " S "
+  ],
+  "key": {
+    "C": {
+      "item": "arcanum:arcanic_crystal"
+    },
+    "S": {
+      "item": "arcanum:runic_stone"
+    }
+  },
+  "result": {
+    "item": "arcanum:crystal_hammer"
+  }
+}

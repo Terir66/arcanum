@@ -1,0 +1,10 @@
+{
+  "type": "arcanum:ritual",
+  "input": {
+    "item": "arcanum:apprentice_wand"
+  },
+  "crystals": 4,
+  "result": {
+    "item": "arcanum:archmage_staff"
+  }
+}

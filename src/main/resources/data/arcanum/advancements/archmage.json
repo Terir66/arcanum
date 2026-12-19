@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "arcanum:archmage_staff"
+    },
+    "title": {
+      "translate": "advancements.arcanum.archmage.title"
+    },
+    "description": {
+      "translate": "advancements.arcanum.archmage.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "arcanum:first_ritual"
+}

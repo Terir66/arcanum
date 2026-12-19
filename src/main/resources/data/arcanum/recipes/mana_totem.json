@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "CAC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "arcanum:arcanic_crystal"
+    },
+    "A": {
+      "item": "arcanum:aether_shard"
+    }
+  },
+  "result": {
+    "item": "arcanum:mana_totem"
+  }
+}

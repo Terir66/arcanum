@@ -1,0 +1,11 @@
+{
+  "type": "arcanum:aether_rift",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "arcanum:aether_rift"
+    },
+    "settings": "arcanum:aether_rift"
+  }
+}

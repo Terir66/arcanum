@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "arcanum:arcane_altar"
+    },
+    "title": {
+      "translate": "advancements.arcanum.arcane_altar.title"
+    },
+    "description": {
+      "translate": "advancements.arcanum.arcane_altar.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "arcanum:apprentice_wand"
+}

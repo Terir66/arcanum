@@ -1,0 +1,11 @@
+{
+  "type": "arcanum:ritual",
+  "input": {
+    "item": "arcanum:arcane_elixir"
+  },
+  "crystals": 2,
+  "result": {
+    "item": "arcanum:arcane_elixir",
+    "count": 3
+  }
+}

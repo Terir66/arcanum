@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "ACA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "arcanum:aether_shard"
+    },
+    "C": {
+      "item": "arcanum:arcanic_crystal_block"
+    }
+  },
+  "result": {
+    "item": "arcanum:rift_gateway"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "arcanum:scarlet_world",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "arcanum:scarlet_world"
+    },
+    "settings": "arcanum:scarlet_world"
+  }
+}

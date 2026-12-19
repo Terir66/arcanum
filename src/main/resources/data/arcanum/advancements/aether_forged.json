@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "arcanum:astral_staff"
+    },
+    "title": {
+      "translate": "advancements.arcanum.aether_forged.title"
+    },
+    "description": {
+      "translate": "advancements.arcanum.aether_forged.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "arcanum:aether_rift"
+}

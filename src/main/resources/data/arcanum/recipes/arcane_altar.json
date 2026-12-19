@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "RCR",
+    " R "
+  ],
+  "key": {
+    "R": {
+      "item": "arcanum:runic_stone"
+    },
+    "C": {
+      "item": "arcanum:arcanic_crystal"
+    }
+  },
+  "result": {
+    "item": "arcanum:arcane_altar"
+  }
+}

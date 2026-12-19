@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "arcanum:crystal_shard"
+    },
+    {
+      "tag": "arcanum:runes"
+    }
+  ],
+  "result": {
+    "item": "arcanum:arcane_elixir"
+  }
+}

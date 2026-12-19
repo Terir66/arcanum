@@ -1,0 +1,11 @@
+{
+  "type": "arcanum:ritual",
+  "input": {
+    "item": "arcanum:crystal_shard"
+  },
+  "crystals": 1,
+  "result": {
+    "item": "arcanum:arcanic_crystal",
+    "count": 2
+  }
+}

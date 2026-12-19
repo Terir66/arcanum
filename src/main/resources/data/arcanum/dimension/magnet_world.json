@@ -1,0 +1,11 @@
+{
+  "type": "arcanum:magnet_world",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "arcanum:magnet_world"
+    },
+    "settings": "arcanum:magnet_world"
+  }
+}

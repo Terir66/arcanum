@@ -1,0 +1,11 @@
+{
+  "type": "arcanum:golden_world",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "arcanum:golden_world"
+    },
+    "settings": "arcanum:golden_world"
+  }
+}

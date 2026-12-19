@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "arcanum:arcanic_crystal"
+    }
+  ],
+  "result": {
+    "item": "arcanum:grimoire"
+  }
+}

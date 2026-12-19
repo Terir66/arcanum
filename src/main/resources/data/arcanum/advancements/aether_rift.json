@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "arcanum:rift_key"
+    },
+    "title": {
+      "translate": "advancements.arcanum.aether_rift.title"
+    },
+    "description": {
+      "translate": "advancements.arcanum.aether_rift.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "arcanum:first_spell"
+}

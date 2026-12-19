@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "arcanum:rune_ember"
+    },
+    "title": {
+      "translate": "advancements.arcanum.first_spell.title"
+    },
+    "description": {
+      "translate": "advancements.arcanum.first_spell.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "arcanum:apprentice_wand"
+}

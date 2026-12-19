@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  R",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "R": {
+      "item": "arcanum:rune_void"
+    },
+    "S": {
+      "item": "arcanum:runic_stone"
+    }
+  },
+  "result": {
+    "item": "arcanum:staff_void"
+  }
+}

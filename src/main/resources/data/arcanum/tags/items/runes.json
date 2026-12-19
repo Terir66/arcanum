@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "arcanum:rune_blank",
+    "arcanum:rune_ember",
+    "arcanum:rune_frost",
+    "arcanum:rune_arcane",
+    "arcanum:rune_void",
+    "arcanum:rune_verdant",
+    "arcanum:rune_tempest",
+    "arcanum:rune_light",
+    "arcanum:rune_shadow",
+    "arcanum:rune_earth"
+  ]
+}

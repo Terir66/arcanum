@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  A",
+    " A ",
+    "S  "
+  ],
+  "key": {
+    "A": {
+      "item": "arcanum:aether_shard"
+    },
+    "S": {
+      "item": "arcanum:runic_stone"
+    }
+  },
+  "result": {
+    "item": "arcanum:arclight_blade"
+  }
+}

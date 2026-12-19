@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "AGA",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "arcanum:prism_dotted_block"
+    },
+    "A": {
+      "item": "arcanum:aether_shard"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "item": "arcanum:key_golden"
+  }
+}
